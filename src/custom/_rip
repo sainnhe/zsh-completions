@@ -16,8 +16,8 @@ _rip() {
     local context curcontext="$curcontext" state line
     _arguments "${_arguments_options[@]}" : \
 '--graveyard=[Directory where deleted files rest]:GRAVEYARD:_files' \
-'*-u+[Restore the specified files or the last file if none are specified]' \
-'*--unbury=[Restore the specified files or the last file if none are specified]' \
+'*-u+[Restore the specified files or the last file if none are specified]::UNBURY:_files' \
+'*--unbury=[Restore the specified files or the last file if none are specified]::UNBURY:_files' \
 '-d[Permanently deletes the graveyard]' \
 '--decompose[Permanently deletes the graveyard]' \
 '-s[Prints files that were deleted in the current directory]' \
@@ -57,7 +57,7 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (help)
 _arguments "${_arguments_options[@]}" : \
-":: :_rip__help_commands" \
+":: :_rip__subcmd__help_commands" \
 "*::: :->help" \
 && ret=0
 
@@ -97,18 +97,18 @@ _rip_commands() {
     )
     _describe -t commands 'rip commands' commands "$@"
 }
-(( $+functions[_rip__completions_commands] )) ||
-_rip__completions_commands() {
+(( $+functions[_rip__subcmd__completions_commands] )) ||
+_rip__subcmd__completions_commands() {
     local commands; commands=()
     _describe -t commands 'rip completions commands' commands "$@"
 }
-(( $+functions[_rip__graveyard_commands] )) ||
-_rip__graveyard_commands() {
+(( $+functions[_rip__subcmd__graveyard_commands] )) ||
+_rip__subcmd__graveyard_commands() {
     local commands; commands=()
     _describe -t commands 'rip graveyard commands' commands "$@"
 }
-(( $+functions[_rip__help_commands] )) ||
-_rip__help_commands() {
+(( $+functions[_rip__subcmd__help_commands] )) ||
+_rip__subcmd__help_commands() {
     local commands; commands=(
 'completions:Generate shell completions file' \
 'graveyard:Print the graveyard path' \
@@ -116,18 +116,18 @@ _rip__help_commands() {
     )
     _describe -t commands 'rip help commands' commands "$@"
 }
-(( $+functions[_rip__help__completions_commands] )) ||
-_rip__help__completions_commands() {
+(( $+functions[_rip__subcmd__help__subcmd__completions_commands] )) ||
+_rip__subcmd__help__subcmd__completions_commands() {
     local commands; commands=()
     _describe -t commands 'rip help completions commands' commands "$@"
 }
-(( $+functions[_rip__help__graveyard_commands] )) ||
-_rip__help__graveyard_commands() {
+(( $+functions[_rip__subcmd__help__subcmd__graveyard_commands] )) ||
+_rip__subcmd__help__subcmd__graveyard_commands() {
     local commands; commands=()
     _describe -t commands 'rip help graveyard commands' commands "$@"
 }
-(( $+functions[_rip__help__help_commands] )) ||
-_rip__help__help_commands() {
+(( $+functions[_rip__subcmd__help__subcmd__help_commands] )) ||
+_rip__subcmd__help__subcmd__help_commands() {
     local commands; commands=()
     _describe -t commands 'rip help help commands' commands "$@"
 }

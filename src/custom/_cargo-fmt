@@ -10,7 +10,7 @@ arguments=(
   '--version[print rustfmt version and exit]'
   {-p,--package}'[...]'
   '--manifest-path[specify path to Cargo.toml]'
-  '--message-format[specify message-format: short|json|human]'
+  '--message-format[specify message-format: short|human]'
   '--all[format all packages, and also their local path-based dependencies]'
   '--check[run rustfmt in check mode]'
   {-h,--help}'[print help]'

@@ -6,6 +6,7 @@ local arguments
 
 arguments=(
   '--args[arguments after executable-file are passed to inferior.]'
+  '--no-escape-args[like --args, but arguments are not escaped.]'
   '--core[analyze the core dump COREFILE.]'
   '--exec[use EXECFILE as the executable.]'
   '--pid[attach to running process PID.]'
